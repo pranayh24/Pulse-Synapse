@@ -35,7 +35,11 @@ Monorepo Layout
 
 Entry Points (main classes)
 - user-auth-service: pr.pulsesynapse.PulseSynapseApplication
-- Other services: Spring Boot standard structure (main class under each module’s src/main/java). If a service’s main class differs, update this section. TODO: Verify and list main classes for all services explicitly.
+- target-management-service: pr.targetmanagementservice.TargetManagementServiceApplication
+- scheduler-service: pr.scheduler.SchedulerServiceApplication
+- polling-worker-service: pr.polling.PollingWorkerServiceApplication
+- data-ingestion-service: pr.ingestion.DataIngestionServiceApplication
+- analytics-reporting-service: pr.analytics.AnalyticsReportingServiceApplication
 
 Default Ports & External Dependencies
 - user-auth-service: ${AUTH_SERVICE_PORT:8080}
@@ -152,7 +156,7 @@ Option B — Multi-stage Docker build per service (no prebuilt JARs)
 - Each service directory includes a Dockerfile that can optionally be adapted to build from source in a multi-stage build. For faster iterative builds in CI, you may prefer building JARs first (Option A).
 
 Option C — Docker Compose or Kubernetes
-- A docker-compose.yml (not provided) can orchestrate Postgres, RabbitMQ, InfluxDB, and all services with correct environment wiring. TODO: Add a compose file with sane defaults.
+- docker-compose.yml starts RabbitMQ, InfluxDB and all six services. PostgreSQL is external: set DB_URL, DB_USERNAME and DB_PASSWORD in .env.
 - Kubernetes manifests/Helm charts are not yet included. TODO: Provide k8s deployment YAMLs.
 
 Scripts & Useful Maven Commands
@@ -176,8 +180,5 @@ Security & Secrets
 - Do NOT commit real secrets. The provided .env values should be treated as examples only. Use a secrets manager for production.
 
 Known Gaps / TODOs
-- Confirm and list the exact main classes for all services.
-- Add docker-compose.yml with service-to-service networking and seeded dependencies.
 - Add health/readiness endpoints and document them.
 - Add LICENSE file.
-- Verify user-auth-service application.properties trailing backslash and fix if necessary.
