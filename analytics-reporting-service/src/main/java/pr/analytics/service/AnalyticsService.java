@@ -37,7 +37,7 @@ public class AnalyticsService extends AnalyticsServiceGrpc.AnalyticsServiceImplB
         String fluxQuery = String.format(
                 "from(bucket: \"%s\")\n" +
                         "  |> range(start: %s, stop: %s)\n" +
-                        "  |> filter(fn: (r) => r._measurement == \"health_check\" and r.targetId == \"%s\" and r._field == \"is_up\")\n" +
+                        "  |> filter(fn: (r) => r._measurement == \"health_check\" and r.targetId == \"%s\" and r._field == \"isUp\")\n" +
                         "  |> toFloat()\n" +
                         "  |> mean()",
                 bucket, startTime, endTime, request.getTargetId()
